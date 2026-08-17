@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Redline — agentic contract review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar__mark">
+    <span class="topbar__stripe" aria-hidden="true"></span>
+    <span class="topbar__word">Redline</span>
+  </div>
+  <p class="topbar__tag">An agent that reads the fine print so you don't have to guess at it.</p>
+</header>
+
+<main id="app">
+
+  <!-- ============ UPLOAD STATE ============ -->
+  <section id="upload-state" class="stage">
+    <div class="intro">
+      <h1 class="intro__title">Drop in a document.<br />Get a clause-by-clause redline.</h1>
+      <p class="intro__body">
+        The agent reads it clause by clause, decides on its own when it needs
+        to look something up or ask you a question instead of guessing, and
+        marks up what actually matters.
+      </p>
+    </div>
+
+    <form id="review-form">
+      <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Upload a document">
+        <input type="file" id="file-input" accept=".txt,.pdf" hidden />
+        <div class="dropzone__inner">
+          <svg class="dropzone__icon" width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3v12M12 3l-4 4M12 3l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <p class="dropzone__label" id="dropzone-label">Drag a file here, or click to browse</p>
+          <p class="dropzone__hint">.txt or .pdf, up to 5 MB</p>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label class="field-label" for="doc-type-input">What kind of document is this?</label>
+        <div class="chip-row" id="chip-row">
+          <button type="button" class="chip" data-value="Residential lease">Lease</button>
+          <button type="button" class="chip" data-value="Freelance / contractor agreement">Freelance agreement</button>
+          <button type="button" class="chip" data-value="Terms of Service">Terms of Service</button>
+          <button type="button" class="chip" data-value="Non-disclosure agreement">NDA</button>
+          <button type="button" class="chip" data-value="Employment offer letter">Offer letter</button>
+        </div>
+        <input
+          type="text"
+          id="doc-type-input"
+          class="text-input"
+          placeholder="Or type your own — e.g. “equipment rental agreement”"
+          autocomplete="off"
+        />
+      </div>
+
+      <button type="submit" id="submit-btn" class="btn-primary" disabled>
+        Review this document
+      </button>
+      <p id="form-error" class="form-error" role="alert" hidden></p>
+    </form>
+  </section>
+
+  <!-- ============ LOADING STATE ============ -->
+  <section id="loading-state" class="stage" hidden>
+    <div class="loading">
+      <div class="loading__pen" aria-hidden="true">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="none">
+          <path d="M4 20l1-4L16 5l3 3L8 19l-4 1z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <p class="loading__label" id="loading-label">Reading the document…</p>
+      <p class="loading__sub">This runs clause by clause — larger documents take longer.</p>
+    </div>
+  </section>
+
+  <!-- ============ RESULTS STATE ============ -->
+  <section id="results-state" class="stage" hidden>
+
+    <div class="results-header">
+      <div>
+        <p class="results-header__eyebrow" id="result-doc-type">—</p>
+        <h1 class="results-header__title" id="result-doc-name">document.pdf</h1>
+      </div>
+      <button id="new-review-btn" class="btn-secondary">Review another document</button>
+    </div>
+
+    <div class="summary-card" id="summary-card">
+      <h2 class="summary-card__title">What actually matters</h2>
+      <ul class="summary-card__list" id="top-concerns-list"></ul>
+      <div class="summary-card__counts" id="summary-counts"></div>
+    </div>
+
+    <div class="clause-list" id="clause-list"></div>
+
+  </section>
+
+</main>
+
+<script src="/app.js"></script>
+</body>
+</html>
